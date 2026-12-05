@@ -12,10 +12,6 @@ version = "1.1.5"
 criteria = "safe-to-deploy"
 
 [[exemptions.ammonia]]
-version = "4.1.4"
-criteria = "safe-to-deploy"
-
-[[exemptions.ammonia]]
 version = "4.2.5"
 criteria = "safe-to-deploy"
 
@@ -33,10 +29,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.copy_dir]]
 version = "0.1.3"
-criteria = "safe-to-deploy"
-
-[[exemptions.cssparser]]
-version = "0.37.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.cssparser]]
@@ -104,7 +96,7 @@ version = "1.0.7"
 criteria = "safe-to-deploy"
 
 [[exemptions.form_urlencoded]]
-version = "1.2.2"
+version = "1.2.3"
 criteria = "safe-to-deploy"
 
 [[exemptions.getopts]]
@@ -113,10 +105,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.hashbrown]]
 version = "0.17.1"
-criteria = "safe-to-deploy"
-
-[[exemptions.html5ever]]
-version = "0.39.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.html5ever]]
@@ -204,10 +192,6 @@ version = "1.0.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.markup5ever]]
-version = "0.39.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.markup5ever]]
 version = "0.40.0"
 criteria = "safe-to-deploy"
 
@@ -236,15 +220,7 @@ version = "2.3.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.phf]]
-version = "0.13.1"
-criteria = "safe-to-deploy"
-
-[[exemptions.phf]]
 version = "0.14.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.phf_codegen]]
-version = "0.13.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.phf_codegen]]
@@ -252,15 +228,7 @@ version = "0.14.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.phf_generator]]
-version = "0.13.1"
-criteria = "safe-to-deploy"
-
-[[exemptions.phf_generator]]
 version = "0.14.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.phf_shared]]
-version = "0.13.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.phf_shared]]
@@ -268,7 +236,7 @@ version = "0.14.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.pin-project-lite]]
-version = "0.2.17"
+version = "0.2.19"
 criteria = "safe-to-deploy"
 
 [[exemptions.potential_utf]]
@@ -281,10 +249,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.proc-macro2]]
 version = "1.0.107"
-criteria = "safe-to-deploy"
-
-[[exemptions.pulldown-cmark]]
-version = "0.13.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.pulldown-cmark]]
@@ -364,15 +328,7 @@ version = "0.1.9"
 criteria = "safe-to-deploy"
 
 [[exemptions.string_cache]]
-version = "0.9.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.string_cache]]
 version = "0.11.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.string_cache_codegen]]
-version = "0.6.1"
 criteria = "safe-to-deploy"
 
 [[exemptions.string_cache_codegen]]
@@ -443,10 +399,6 @@ criteria = "safe-to-deploy"
 version = "0.25.10"
 criteria = "safe-to-deploy"
 
-[[exemptions.tree-sitter]]
-version = "0.27.0"
-criteria = "safe-to-deploy"
-
 [[exemptions.tree-sitter-bash]]
 version = "0.25.1"
 criteria = "safe-to-deploy"
@@ -457,10 +409,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.tree-sitter-highlight]]
 version = "0.25.10"
-criteria = "safe-to-deploy"
-
-[[exemptions.tree-sitter-highlight]]
-version = "0.27.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.tree-sitter-html]]
@@ -516,7 +464,7 @@ version = "0.2.2"
 criteria = "safe-to-deploy"
 
 [[exemptions.url]]
-version = "2.5.8"
+version = "2.5.9"
 criteria = "safe-to-deploy"
 
 [[exemptions.utf8_iter]]
@@ -525,10 +473,6 @@ criteria = "safe-to-deploy"
 
 [[exemptions.walkdir]]
 version = "2.5.0"
-criteria = "safe-to-deploy"
-
-[[exemptions.web_atoms]]
-version = "0.2.6"
 criteria = "safe-to-deploy"
 
 [[exemptions.web_atoms]]
@@ -552,10 +496,6 @@ version = "0.6.4"
 criteria = "safe-to-deploy"
 
 [[exemptions.yoke]]
-version = "0.8.3"
-criteria = "safe-to-deploy"
-
-[[exemptions.yoke-derive]]
 version = "0.8.3"
 criteria = "safe-to-deploy"
 
