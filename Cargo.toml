@@ -34,7 +34,11 @@ tracing = "0.1"
 parking_lot = "0.12"
 
 # Syntax highlighting
-tree-sitter-highlight = "0.27"
+# Pinned to 0.25: the Tachyon editor wasm chain (tree-sitter-highlight-wasm /
+# tree-sitter-c2rust) has no 0.27 release, and cargo resolves optional-dep
+# requirements workspace-wide — tree-sitter's `links` forbids two versions in
+# one graph, so any 0.27 requirement here breaks Tachyon's resolution.
+tree-sitter-highlight = "0.25"
 tree-sitter-rust = { version = "0.24", optional = true }
 tree-sitter-python = { version = "0.25", optional = true }
 tree-sitter-javascript = { version = "0.25", optional = true }
