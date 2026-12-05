@@ -153,6 +153,7 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
+ "text-kit",
  "thiserror 2.0.20",
  "tracing",
  "tree-sitter-bash",
@@ -814,6 +815,12 @@ checksum = "5fed54709c5b3a53d09bb1c113ea4f5ceafd1e772ddcb0030a82e1d56c087b08"
 dependencies = [
  "new_debug_unreachable",
 ]
+
+[[package]]
+name = "text-kit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb6b1c62f8d36baf039d8f31eceb4e8cd526808fee5bf47b889b246a45392ab1"
 
 [[package]]
 name = "thiserror"

@@ -12,6 +12,7 @@ use crate::error::{Error, Result};
 use crate::types::{Language, SyntaxTheme};
 use regex::Regex;
 use std::sync::{LazyLock, OnceLock};
+use text_kit::{escape_html, unescape_html};
 use tracing::debug;
 use tree_sitter_highlight::{Highlight, HighlightConfiguration, Highlighter, HtmlRenderer};
 
@@ -261,7 +262,7 @@ impl SyntaxHighlighter {
         let mut html = String::new();
         html.push_str("<pre class=\"syntax-highlight\"><code>");
         for line in renderer.lines() {
-            html.push_str(&html_escape(line));
+            html.push_str(&escape_html(line));
         }
         html.push_str("</code></pre>");
 
@@ -272,7 +273,7 @@ impl SyntaxHighlighter {
     /// when the language is unknown or unsupported.
     pub fn highlight_or_fallback(&self, code: &str, language: &str) -> String {
         self.highlight(code, language)
-            .unwrap_or_else(|_| format!("<pre><code>{}</code></pre>", html_escape(code)))
+            .unwrap_or_else(|_| format!("<pre><code>{}</code></pre>", escape_html(code)))
     }
 
     /// Get CSS class for a highlight
@@ -431,21 +432,11 @@ fn extract_inner_code(html: &str) -> String {
 }
 
 fn html_decode(s: &str) -> String {
-    s.replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&amp;", "&")
-        .replace("&quot;", "\"")
-        .replace("&#39;", "'")
-        .replace("&#x27;", "'")
-}
-
-/// HTML escape helper
-fn html_escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
-        .replace('\'', "&#39;")
+    // text-kit's strict all-or-nothing decoder with the old lossy
+    // fallback. Inputs here are pulldown-cmark-escaped code HTML, whose
+    // `&` heads are always known entities, so the fallback never fires
+    // on real inputs.
+    unescape_html(s).unwrap_or_else(|| s.to_string())
 }
 
 /// Theme highlight names (standard tree-sitter highlight names)
@@ -735,7 +726,7 @@ mod tests {
 
     #[test]
     fn test_html_escape() {
-        let escaped = html_escape("<script>alert('xss')</script>");
+        let escaped = escape_html("<script>alert('xss')</script>");
         assert!(escaped.contains("&lt;"));
         assert!(escaped.contains("&gt;"));
         assert!(!escaped.contains("<script>"));

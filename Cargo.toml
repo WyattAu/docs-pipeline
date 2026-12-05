@@ -22,6 +22,9 @@ katex = "0.4"
 # Wikilink / TOC / embed pre-processing
 regex = "1"
 
+# Total text primitives (escapes, entity decoding, percent coding)
+text-kit = "0.1"
+
 # Serialization
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

@@ -4,6 +4,7 @@
 //! CodePen, tweets) into sandboxed iframes. Untrusted domains are blocked.
 
 use std::sync::LazyLock;
+use text_kit::escape_html;
 
 static WHITELISTED_DOMAINS: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
     vec![
@@ -74,7 +75,7 @@ pub fn render_youtube(video_id: &str) -> String {
     let id = video_id.split('/').next_back().unwrap_or(video_id);
     format!(
         r#"<div class="embed-youtube" data-video-id="{id}"><iframe src="https://www.youtube.com/embed/{id}" width="100%" height="360" frameborder="0" allowfullscreen loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe></div>"#,
-        id = html_escape(id)
+        id = escape_html(id)
     )
 }
 
@@ -103,7 +104,7 @@ pub fn render_gist(url: &str) -> String {
     };
     format!(
         r#"<div class="embed-gist"><iframe src="{raw}" width="100%" height="300" frameborder="0" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe></div>"#,
-        raw = html_escape(&raw)
+        raw = escape_html(&raw)
     )
 }
 
@@ -123,7 +124,7 @@ pub fn render_codepen(url: &str) -> String {
     };
     format!(
         r#"<div class="embed-codepen"><iframe src="{embed_url}" width="100%" height="400" frameborder="0" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe></div>"#,
-        embed_url = html_escape(&embed_url)
+        embed_url = escape_html(&embed_url)
     )
 }
 
@@ -135,17 +136,17 @@ pub fn render_tweet(url: &str) -> String {
     }
     format!(
         r#"<div class="embed-tweet"><blockquote class="twitter-tweet" data-tweet-url="{url}"><a href="{url}">View Tweet</a></blockquote></div>"#,
-        url = html_escape(url)
+        url = escape_html(url)
     )
 }
 
-fn html_escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('"', "&quot;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-}
-
+// Deliberately partial URL encoding for the Figma embed `url` query
+// parameter: only the characters that break an HTML attribute or a
+// query string (space, quote, fragment) are encoded, the URL structure
+// (`:`, `/`, `?`, `&`, `=`) stays readable and figma.com accepts the
+// mixed form. text-kit's RFC 3986 percent_encode would emit a fully
+// encoded parameter — functionally fine but not byte-compatible with
+// what this consumer has always received, so this stays local.
 fn url_encode(s: &str) -> String {
     s.replace(' ', "%20")
         .replace('"', "%22")
@@ -303,7 +304,7 @@ mod tests {
 
     #[test]
     fn test_html_escape() {
-        assert_eq!(html_escape("a&b\"c<d>e"), "a&amp;b&quot;c&lt;d&gt;e");
+        assert_eq!(escape_html("a&b\"c<d>e"), "a&amp;b&quot;c&lt;d&gt;e");
     }
 
     #[test]

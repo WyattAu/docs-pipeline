@@ -44,6 +44,7 @@ use regex::Regex;
 use std::cell::Cell;
 use std::sync::LazyLock;
 use std::time::Instant;
+use text_kit::escape_html;
 use tracing::{debug, instrument};
 
 // ============================================================================
@@ -928,7 +929,7 @@ fn looks_like_url(url: &str) -> bool {
 pub fn render_markdown(content: &str) -> String {
     try_render_markdown(content, &MarkdownOptions::default())
         .map(|r| r.content)
-        .unwrap_or_else(|_| format!("<div class=\"render-error\">{}</div>", html_escape(content)))
+        .unwrap_or_else(|_| format!("<div class=\"render-error\">{}</div>", escape_html(content)))
 }
 
 /// Render markdown with explicit options, returning the full render result.
@@ -984,16 +985,6 @@ fn decode_basic_entities(s: &str) -> String {
         .replace("&quot;", "\"")
         .replace("&#39;", "'")
         .replace("&amp;", "&")
-}
-
-/// Escape a string for safe inclusion in HTML text content.
-#[allow(dead_code)]
-fn html_escape(s: &str) -> String {
-    s.replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;")
-        .replace('"', "&quot;")
-        .replace('\'', "&#39;")
 }
 
 /// Format an admonition block as HTML.
