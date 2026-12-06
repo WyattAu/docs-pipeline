@@ -1,0 +1,14 @@
+# docs-pipeline
+
+> Markdown rendering and tree-sitter syntax highlighting pipeline for documentation sites. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [docs-pipeline](https://docs.rs/docs-pipeline): v0.1.4, Markdown rendering and tree-sitter syntax highlighting pipeline for documentation sites
+
+## Docs
+
+- [docs-pipeline site](https://docs-pipeline.wyattau.com/)
+- [Source](https://github.com/WyattAu/docs-pipeline)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
