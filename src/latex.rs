@@ -13,13 +13,68 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use tracing::{debug, trace};
 
+/// Maximum number of rendered equations kept in the cache before the
+/// least-recently-used entry is evicted.
+const CACHE_CAP: usize = 128;
+
+/// Bounded LRU cache for rendered equations.
+///
+/// Rendered HTML lives in `map`; `order` is the recency list with the most
+/// recently used key at the front. At most [`CACHE_CAP`] entries are kept.
+#[derive(Default)]
+struct RenderCache {
+    map: HashMap<String, String>,
+    order: Vec<String>,
+}
+
+impl RenderCache {
+    /// Look up a cached render, recording the use for recency.
+    fn get(&mut self, key: &str) -> Option<&String> {
+        if self.map.contains_key(key) {
+            self.touch(key);
+        }
+        self.map.get(key)
+    }
+
+    /// Insert a render, evicting the least-recently-used entry past the cap.
+    fn insert(&mut self, key: String, value: String) {
+        if self.map.insert(key.clone(), value).is_none() {
+            self.order.insert(0, key.clone());
+        } else {
+            self.touch(&key);
+        }
+        while self.order.len() > CACHE_CAP {
+            if let Some(evict) = self.order.pop() {
+                self.map.remove(&evict);
+            }
+        }
+    }
+
+    /// Move `key` to the front of the recency list.
+    fn touch(&mut self, key: &str) {
+        if let Some(pos) = self.order.iter().position(|k| k == key) {
+            self.order.remove(pos);
+            self.order.insert(0, key.to_string());
+        }
+    }
+
+    fn clear(&mut self) {
+        self.map.clear();
+        self.order.clear();
+    }
+
+    fn len(&self) -> usize {
+        self.map.len()
+    }
+}
+
 /// LaTeX renderer for rendering mathematical equations
 pub struct LatexRenderer {
     /// KaTeX rendering options
     opts: Opts,
 
-    /// Cache for rendered equations
-    cache: Arc<Mutex<HashMap<String, String>>>,
+    /// Bounded LRU cache for rendered equations
+    cache: Arc<Mutex<RenderCache>>,
 
     /// Enable caching
     enable_cache: bool,
@@ -79,7 +134,7 @@ impl LatexRenderer {
     /// `render_inline` (and therefore across the document renderer).
     fn cached_render(&self, latex: &str, error_label: &str) -> Result<String> {
         if self.enable_cache {
-            let cache = self.cache.lock();
+            let mut cache = self.cache.lock();
             if let Some(cached) = cache.get(latex) {
                 trace!("Cache hit for LaTeX");
                 return Ok(cached.clone());
@@ -290,7 +345,7 @@ impl Default for LatexRenderer {
     fn default() -> Self {
         Self {
             opts: Opts::default(),
-            cache: Arc::new(Mutex::new(HashMap::new())),
+            cache: Arc::new(Mutex::new(RenderCache::default())),
             enable_cache: false,
             display_delimiter_start: "$$".to_string(),
             display_delimiter_end: "$$".to_string(),
