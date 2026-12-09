@@ -23,7 +23,7 @@ katex = "0.4"
 regex = "1"
 
 # Total text primitives (escapes, entity decoding, percent coding)
-text-kit = "0.1"
+text-kit = "0.2"
 
 # Serialization
 serde = { version = "1", features = ["derive"] }

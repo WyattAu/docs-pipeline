@@ -12,7 +12,7 @@ use crate::error::{Error, Result};
 use crate::types::{Language, SyntaxTheme};
 use regex::Regex;
 use std::sync::{LazyLock, OnceLock};
-use text_kit::{escape_html, unescape_html};
+use text_kit::{escape_html, unescape_html_lossy};
 use tracing::debug;
 use tree_sitter_highlight::{Highlight, HighlightConfiguration, Highlighter, HtmlRenderer};
 
@@ -396,7 +396,7 @@ pub fn highlight_code_blocks(html: &str, theme: SyntaxTheme) -> String {
             return caps[0].to_string();
         };
 
-        let raw = html_decode(code_html);
+        let raw = unescape_html_lossy(code_html);
 
         match highlighter.highlight(&raw, lang) {
             Ok(highlighted) => {
@@ -429,14 +429,6 @@ fn extract_inner_code(html: &str) -> String {
         .captures(html)
         .and_then(|c| c.get(1).map(|m| m.as_str().to_string()))
         .unwrap_or_else(|| html.to_string())
-}
-
-fn html_decode(s: &str) -> String {
-    // text-kit's strict all-or-nothing decoder with the old lossy
-    // fallback. Inputs here are pulldown-cmark-escaped code HTML, whose
-    // `&` heads are always known entities, so the fallback never fires
-    // on real inputs.
-    unescape_html(s).unwrap_or_else(|| s.to_string())
 }
 
 /// Theme highlight names (standard tree-sitter highlight names)
@@ -765,7 +757,7 @@ mod tests {
 
     #[test]
     fn html_decode_roundtrip() {
-        assert_eq!(html_decode("&lt;script&gt;"), "<script>");
-        assert_eq!(html_decode("&amp;"), "&");
+        assert_eq!(unescape_html_lossy("&lt;script&gt;"), "<script>");
+        assert_eq!(unescape_html_lossy("&amp;"), "&");
     }
 }
