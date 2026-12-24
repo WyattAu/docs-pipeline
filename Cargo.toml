@@ -91,3 +91,6 @@ tier = "L2"
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[profile.test]
+overflow-checks = true
